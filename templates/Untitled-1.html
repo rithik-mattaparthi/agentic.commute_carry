@@ -1,0 +1,34 @@
+<!-- filepath: d:\rithik\projects\commute_carry\templates\available_parcels.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Parcels - Commute Carry</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="mb-4">Matching Parcels for Your Route</h2>
+        {% if matching_parcels and matching_parcels|length > 0 %}
+            <div class="row">
+                {% for parcel in matching_parcels %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ parcel.details }}</h5>
+                            <p class="mb-2"><strong>From:</strong> {{ parcel.travel.from }}</p>
+                            <p class="mb-2"><strong>To:</strong> {{ parcel.travel.to }}</p>
+                            <p class="mb-2"><strong>Weight:</strong> {{ parcel.weight_grams }} g</p>
+                            <p class="mb-2"><strong>Status:</strong> {{ parcel.status|capitalize }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">No matching parcels found for your route.</div>
+        {% endif %}
+    </div>
+</body>
+</html>
